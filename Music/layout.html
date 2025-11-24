@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erased Tapes: Exploring the Sonic Frontier</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Guerrilla&family=Josefin+Sans:wght@300;400;600&display=swap">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --page-bg: #e9e9e9;
+            --content-bg: white;
+            --footer-bg: #14181d;
+            --text-color: #333;
+            --footer-text: white;
+            --accent-color: #4a6fa5;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Standard spacing values */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Protest Guerrilla', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-top: 24px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--content-bg);
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Styles */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-family: 'Protest Guerrilla', sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .mobile-menu {
+            display: block;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background-color: var(--content-bg);
+            padding: 10px;
+            margin-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            padding: 8px 0;
+            text-decoration: none;
+            color: var(--text-color);
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--content-bg);
+            padding: 12px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* Content Section */
+        .content {
+            background-color: var(--content-bg);
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Album Covers */
+        .albums {
+            background-color: var(--content-bg);
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .album-cover:hover {
+            transform: scale(1.05);
+        }
+        
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Author Section */
+        .author {
+            background-color: var(--content-bg);
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .author-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .author-content {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 12px;
+            text-align: center;
+        }
+
+        /* Media Queries for Responsive Design */
+
+        /* Large Mobile (540px and above) */
+        @media (min-width: 540px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .nav-links {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-color);
+                font-weight: 600;
+                transition: color 0.3s;
+            }
+            
+            .nav-links a:hover {
+                color: var(--accent-color);
+            }
+            
+            .album-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .author {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+            }
+            
+            .author-photo {
+                margin-right: 20px;
+                margin-bottom: 0;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+
+            .author-content {
+                flex: 1;
+            }
+        }
+
+        /* Tablet (720px and above) */
+        @media (min-width: 720px) {
+            .container {
+                padding: 30px;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .logo-image {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .album-grid {
+                gap: 30px;
+            }
+
+            .author {
+                padding: 30px;
+            }
+
+            .author-photo {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        /* Desktop (1024px and above) */
+        @media (min-width: 1024px) {
+            .container {
+                padding: 50px;
+            }
+            
+            h1 {
+                font-size: 4.5rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .logo-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .content p:first-of-type {
+                font-size: 1.25rem;
+            }
+            
+            .album-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 50px;
+            }
+            
+            .author-photo {
+                width: 300px;
+                height: 300px;
+                margin-right: 40px;
+            }
+
+            .author {
+                padding: 50px;
+                align-items: center;
+            }
+
+            .author-content {
+                max-width: 600px;
+            }
+
+            .author-content h2 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+            }
+
+            .author-content p {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <div class="logo-image">
+                        <img src="logo.svg" alt="Erased Tapes Logo">
+                    </div>
+                    <span class="logo-text">ERASED TAPES</span>
+                </a>
+                <nav class="nav-links">
+                    <a href="#">Our Blog</a>
+                    <a href="#">Our Artists</a>
+                    <a href="#">Our Story</a>
+                </nav>
+                <div class="mobile-menu">☰</div>
+            </div>
+            <div class="mobile-nav">
+                <a href="#">Our Blog</a>
+                <a href="#">Our Artists</a>
+                <a href="#">Our Story</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Erased Tapes:<br>Exploring the Sonic Frontier</h1>
+        </section>
+
+        <section class="content">
+            <p>Erased Tapes is an independent record label founded in 2007 by Robert Raths. With a focus on genre-defying music that transcends traditional boundaries, the label has become a home for artists exploring the intersection of classical, electronic, and experimental music.</p>
+            
+            <h2>The Erased Tapes Sound</h2>
+            <p>The label's distinctive sound is characterized by its minimalist aesthetic, emotional depth, and innovative approach to composition. Artists like Nils Frahm, Ólafur Arnalds, and Rival Consoles have become synonymous with the label's commitment to pushing sonic boundaries while maintaining a strong emotional core.</p>
+            
+            <p>What sets Erased Tapes apart is its dedication to the album as a complete artistic statement. Each release is carefully curated, with attention paid not only to the music but also to the visual presentation and physical packaging, creating a holistic experience for the listener.</p>
+            
+            <p>The label's roster spans multiple continents and musical traditions, united by a shared commitment to innovation and emotional authenticity. From the piano-based compositions of Frahm to the electronic explorations of Kiasmos, Erased Tapes represents a diverse but cohesive vision of contemporary music.</p>
+            
+            <h2>Innovation in Music Distribution</h2>
+            <p>Erased Tapes has been at the forefront of reimagining how music is released and consumed in the digital age. While embracing streaming platforms, the label has maintained a strong commitment to physical media, with vinyl releases that are often works of art in themselves.</p>
+            
+            <p>The label's approach to distribution reflects its artistic philosophy: thoughtful, intentional, and focused on creating meaningful connections between artists and listeners. This has allowed Erased Tapes to build a dedicated global community around its releases.</p>
+            
+            <h2>Collaborative Spirit</h2>
+            <p>Collaboration is central to the Erased Tapes ethos. The label frequently brings together artists from different backgrounds for unique projects and performances. These collaborations often result in unexpected musical fusions that push all involved into new creative territory.</p>
+            
+            <p>The label's collaborative events, such as the Piano Day celebrations and special live performances, have become highlights of the international music calendar, further strengthening the sense of community around the label.</p>
+        </section>
+
+        <section class="albums">
+            <h2>Essential Releases</h2>
+            <div class="album-grid">
+                <div class="album-cover">
+                    <img src="articulation.jpg" alt="Minimalist album cover with geometric shapes" />
+                </div>
+                <div class="album-cover">
+                    <img src="all-encores.jpg" alt="Abstract album cover with flowing colors" />
+                </div>
+                <div class="album-cover">
+                    <img src="eulogy-for-evolution.jpg" alt="Minimalist album cover with textured background" />
+                </div>
+                <div class="album-cover">
+                    <img src="the-cell.jpg" alt="Album cover with musical instruments" />
+                </div>
+                <div class="album-cover">
+                    <img src="encores-2.jpg" alt="Album cover with musical instruments" />
+                </div>
+                <div class="album-cover">
+                    <img src="blurred.jpg" alt="Album cover with musical instruments" />
+                </div>
+            </div>
+        </section>
+
+        <section class="author">
+            <div class="author-photo">
+                <img src="profile_picture.jpg" alt="Author profile picture" />
+            </div>
+            <div class="author-content">
+                <h2>The Author</h2>
+                <p>Alex Morgan is a music journalist and researcher specializing in contemporary classical and electronic music. With over a decade of experience covering the independent music scene, Alex has written for numerous publications and has a particular interest in the intersection of technology and musical creativity. Their work focuses on artists and labels that challenge conventional genre boundaries.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Copyright © 2023 Erased Tapes Ltd.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.mobile-nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
