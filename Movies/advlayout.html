@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>watch.it - Stream Movies & TV Shows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Brand Colors */
+        :root {
+            --dark-bg: #070410;
+            --dark-card: #231651;
+            --accent: #4DCCBD;
+            --highlight: #EEF36A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, button {
+            font-family: 'Teko', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px; /* Large spacing on mobile */
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--dark-card);
+            padding: 16px; /* Small spacing */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 2em; /* Mobile font size */
+            color: var(--highlight);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--dark-card);
+            padding: 16px;
+            flex-direction: column;
+            gap: 16px; /* Small spacing */
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+
+        .search-icon {
+            color: var(--text-primary);
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            /* Using a placeholder for the background. You'd replace this with a real image for production. */
+            background: linear-gradient(rgba(7, 4, 16, 0.8), rgba(7, 4, 16, 0.8)), url('https://via.placeholder.com/900x500/231651/FFFFFF?text=Featured+Movie');
+            background-size: cover;
+            background-position: center;
+            padding: 48px 16px;
+            text-align: center;
+            margin-bottom: 16px; /* Large spacing on mobile */
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 16px; /* Small spacing */
+            color: var(--highlight);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 32px; /* Large spacing on mobile */
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--dark-bg);
+            border: none;
+            padding: 8px 24px; /* Small spacing */
+            border-radius: 4px; /* Small border radius */
+            font-size: 2em; /* Button font size */
+            font-family: 'Teko', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--highlight);
+        }
+
+        /* Category Navigation */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 16px; /* Small spacing */
+            margin-bottom: 32px; /* Large spacing on mobile */
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: 'Teko', sans-serif;
+            font-size: 1.8em;
+            cursor: pointer;
+            padding: 8px 16px;
+            transition: color 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            color: var(--highlight);
+            border-bottom: 2px solid var(--highlight);
+        }
+
+        /* Movie Sections */
+        .section-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 2em;
+            margin-bottom: 16px; /* Small spacing */
+            color: var(--highlight);
+        }
+
+        .movie-section {
+            margin-bottom: 32px; /* Large spacing on mobile */
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px; /* Small spacing */
+        }
+
+        .movie-card {
+            background-color: var(--dark-card);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 250px; /* Standard height for the cards */
+            object-fit: cover; /* Use 'cover' to fill the space, or 'contain' if you prefer to show the full image */
+        }
+
+        .movie-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(35, 22, 81, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .movie-card:hover .movie-overlay {
+            opacity: 1;
+        }
+
+        .watch-now-btn {
+            background-color: var(--accent);
+            color: var(--dark-bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5em;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        .movie-info {
+            padding: 16px; /* Small spacing */
+        }
+
+        .movie-title {
+            font-size: 1.5em; /* Movie container font size */
+            margin-bottom: 8px;
+        }
+
+        .movie-year {
+            color: var(--text-secondary);
+            font-size: 1em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-card);
+            padding: 32px 16px; /* Large spacing on mobile */
+            text-align: center;
+            margin-top: 32px; /* Large spacing on mobile */
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex; /* Enable flexbox for centering */
+            flex-direction: column; /* Stack items vertically by default */
+            align-items: center; /* Center horizontally */
+            gap: 20px; /* Space between link group and copyright */
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: row; /* Keep links in a row by default */
+            justify-content: center; /* Center links within their container */
+            gap: 20px; /* Increased spacing between links on mobile */
+            flex-wrap: wrap; /* Allow links to wrap to the next line if needed */
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            white-space: nowrap; /* Prevent links from breaking mid-word */
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 720px) {
+            .container {
+                padding: 32px; /* Large spacing on tablet */
+            }
+            
+            .logo {
+                font-size: 3em; /* Tablet font size */
+            }
+            
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav-menu {
+                display: flex;
+                position: static;
+                width: auto;
+                background: none;
+                padding: 0;
+                flex-direction: row;
+                gap: 32px; /* Large spacing on tablet */
+            }
+            
+            .hero {
+                padding: 80px 32px;
+                margin-bottom: 32px; /* Large spacing on tablet */
+            }
+            
+            .categories {
+                gap: 32px; /* Large spacing on tablet */
+                margin-bottom: 48px; /* Large spacing on tablet */
+            }
+            
+            .movie-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px; /* Adjusted spacing for tablet */
+            }
+            
+            .movie-section {
+                margin-bottom: 48px; /* Large spacing on tablet */
+            }
+            
+            .footer-content {
+                gap: 25px; /* Adjust gap for larger screens */
+            }
+
+            .footer-links {
+                gap: 32px; /* Increased spacing for tablet */
+                flex-wrap: nowrap; /* Prevent wrapping on tablet if preferred, or keep wrap */
+            }
+            
+            footer {
+                padding: 48px 32px; /* Large spacing on tablet */
+                margin-top: 48px; /* Large spacing on tablet */
+            }
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 1024px) {
+            .container {
+                padding: 48px; /* Large spacing on desktop */
+            }
+            
+            .movie-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 24px; /* Adjusted spacing for desktop */
+            }
+            
+            .movie-section {
+                margin-bottom: 64px; /* Large spacing on desktop */
+            }
+            
+            footer {
+                padding: 64px 48px; /* Large spacing on desktop */
+                margin-top: 64px; /* Large spacing on desktop */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">watch.it</a>
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="category-btn active">Action</a>
+                <a href="#" class="category-btn">Comedy</a>
+                <a href="#" class="category-btn">Romance</a>
+                <a href="#" class="category-btn">Drama</a>
+            </nav>
+            <div class="search-icon">🔍</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>WATCH NOW</h1>
+                <p>Stream thousands of movies and TV shows anytime, anywhere. Start your free trial today.</p>
+                <button class="cta-button">START FREE TRIAL</button>
+            </div>
+        </section>
+
+        <div class="categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Comedy</button>
+            <button class="category-btn">Drama</button>
+            <button class="category-btn">Romance</button>
+            <button class="category-btn">Musical</button>
+        </div>
+
+        <section class="movie-section">
+            <h2 class="section-title">Featured Movies</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <img src="who-framed-roger-rabbit.jpg" alt="Who Framed Roger Rabbit" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Who Framed Roger Rabbit</h3>
+                        <p>In a world where cartoons and humans coexist, a detective must solve a zany, high-stakes mystery. Packed with wild humor, groundbreaking animation, and noir twists, this unique film will pull you into a world where anything is possible!</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Who Framed Roger Rabbit</h3>
+                        <p class="movie-year">1988</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="hook.jpg" alt="Hook" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Hook</h3>
+                        <p>Rediscover Neverland in this thrilling twist on Peter Pan! Robin Williams stars as a grown-up Peter, who must rediscover his inner child to rescue his kids from the clutches of Captain Hook.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Hook</h3>
+                        <p class="movie-year">1991</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="la-la-land.jpg" alt="La La Land" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>La La Land</h3>
+                        <p>Love, dreams, and the magic of LA take center stage in this musical masterpiece. Watch as two starry-eyed artists navigate passion and ambition in a world where every moment feels like a cinematic spectacle!</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">La La Land</h3>
+                        <p class="movie-year">2016</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="hidden-figures.jpg" alt="Hidden Figures" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Hidden Figures</h3>
+                        <p>Three unsung heroes of NASA's space race take the spotlight in this inspiring true story. Battling discrimination and defying the odds, these brilliant African-American women prove that intelligence, perseverance, and unity can change history.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Hidden Figures</h3>
+                        <p class="movie-year">2016</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="palm-springs.jpg" alt="Palm Springs" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Palm Springs</h3>
+                        <p>A never-ending wedding day turns into an unforgettable time-loop romance! Stuck in the same day, two strangers find love, chaos, and meaning in the most unexpected ways.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Palm Springs</h3>
+                        <p class="movie-year">2020</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="barbie.jpg" alt="Barbie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Barbie</h3>
+                        <p>Step into the dazzling world of Barbie as she embarks on an unexpected journey from her perfect doll life to the real world. Filled with humor, heart, and empowering messages, this vibrant adventure redefines what it means to dream big!</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Barbie</h3>
+                        <p class="movie-year">2023</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="movie-section">
+            <h2 class="section-title">Popular Now</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <img src="who-framed-roger-rabbit.jpg" alt="Who Framed Roger Rabbit" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Who Framed Roger Rabbit</h3>
+                        <p>In a world where cartoons and humans coexist, a detective must solve a zany, high-stakes mystery. Packed with wild humor, groundbreaking animation, and noir twists.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Who Framed Roger Rabbit</h3>
+                        <p class="movie-year">1988</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="la-la-land.jpg" alt="La La Land" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>La La Land</h3>
+                        <p>Love, dreams, and the magic of LA take center stage in this musical masterpiece.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">La La Land</h3>
+                        <p class="movie-year">2016</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="barbie.jpg" alt="Barbie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Barbie</h3>
+                        <p>Step into the dazzling world of Barbie as she embarks on an unexpected journey.</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Barbie</h3>
+                        <p class="movie-year">2023</p>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <img src="palm-springs.jpg" alt="Palm Springs" class="movie-poster">
+                    <div class="movie-overlay">
+                        <h3>Palm Springs</h3>
+                        <p>A never-ending wedding day turns into an unforgettable time-loop romance!</p>
+                        <button class="watch-now-btn">WATCH NOW</button>
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Palm Springs</h3>
+                        <p class="movie-year">2020</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/faq">FAQ</a>
+                <a href="/help-center">Help Center</a>
+                <a href="/terms-of-use">Terms of Use</a>
+                <a href="/privacy-policy">Privacy</a>
+                <a href="/cookie-preferences">Cookie Preferences</a>
+                <a href="/corporate-information">Corporate Information</a>
+            </div>
+            <p class="copyright">© 2023 watch.it. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Category button activation
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Watch Now button functionality
+        const watchNowBtns = document.querySelectorAll('.watch-now-btn');
+        watchNowBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('Starting your movie! Enjoy watching!');
+            });
+        });
+    </script>
+</body>
+</html>
